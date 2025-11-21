@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Aesop’s Fables – The Astrologer</title>
+
+    <meta
+      name="description"
+      content="A modern, stylized retelling of Aesop’s fable 'The Astrologer,' featuring elegant typography, animated visuals, and a classic storybook design."
+    />
+    <meta
+      name="keywords"
+      content="Aesop, fables, Astrologer, classic stories, literature, storytelling"
+    />
+    <meta name="author" content="Your Name" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta property="og:title" content="Aesop’s Fables – The Astrologer" />
+    <meta
+      property="og:description"
+      content="A visually rich retelling of the Aesop’s fable 'The Astrologer' with animated effects and classical typography."
+    />
+    <meta property="og:image" content="background.jpg" />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel+Decorative:wght@700&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+        line-height: 1.6;
+        color: #333;
+        background: url("background.jpg") center/cover no-repeat fixed;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #page {
+        width: 928px;
+        min-height: 612px;
+        background: rgba(255, 255, 255, 0.9);
+        margin: 40px auto;
+        padding: 0 48px 40px 48px;
+        border: 1px solid #bbb;
+        box-shadow: 2px 3px 12px #888;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 2;
+      }
+
+      h1 {
+        font-family: "UnifrakturMaguntia", "Cinzel Decorative", serif;
+        font-size: 48pt;
+        line-height: 1em;
+        text-align: center;
+        color: #ad0303;
+        font-weight: 700;
+        padding: 30px 0;
+        margin: 0;
+      }
+
+      p {
+        font-family: "Bodoni Moda", Georgia, serif;
+        font-size: 21px;
+        line-height: 1.4em;
+        max-width: 600px;
+        color: #141414;
+        margin: 10px auto 1rem auto;
+      }
+
+      .dropcap::first-letter {
+        float: left;
+        font-family: "Cinzel Decorative", serif;
+        font-size: 4.5rem;
+        line-height: 1;
+        font-weight: 700;
+        margin-right: 0.2em;
+        margin-top: 0.05em;
+        color: #ad0303;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+      }
+
+      .comet {
+        position: fixed;
+        top: -150px;
+        left: -150px;
+        width: 180px;
+        opacity: 0;
+        z-index: 0;
+        animation: comet-fall 6s ease-in-out infinite;
+      }
+
+      #text-controls {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .text-btn {
+        padding: 6px 14px;
+        margin: 0 8px;
+        font-size: 18px;
+        cursor: pointer;
+        border: 1px solid #444;
+        background: #fff;
+        transition: 0.2s;
+      }
+
+      .text-btn:hover {
+        background: #e3e3e3;
+      }
+
+      .text-btn.active {
+        background: #ad0303;
+        color: #fff;
+        border-color: #ad0303;
+      }
+      #print-area {
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      #print-btn {
+        padding: 10px 22px;
+        font-size: 18px;
+        cursor: pointer;
+        background: #ad0303;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        transition: 0.25s;
+      }
+
+      #print-btn:hover {
+        background: #8d0202;
+      }
+
+      @keyframes comet-fall {
+        0% {
+          transform: translate(-200px, -200px) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+          transform: translate(110vw, 110vh) rotate(25deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(120vw, 120vh) rotate(25deg);
+        }
+      }
+
+      .moral {
+        font-family: "UnifrakturMaguntia", "Cinzel Decorative", serif;
+        font-size: 32pt;
+        text-align: center;
+        color: #ad0303;
+        font-weight: 700;
+        margin-top: 150px;
+        text-shadow: 20px 20px 20px rgba(0, 0, 0, 0.3);
+        letter-spacing: 0.5px;
+        z-index: 2;
+        position: relative;
+      }
+
+      @media (max-width: 750px) {
+        #page {
+          width: calc(100% - 2rem);
+          padding: 0 16px;
+        }
+
+        p {
+          font-size: 24px;
+          line-height: 1.95;
+        }
+
+        h1 {
+          font-size: 36pt;
+        }
+
+        .comet {
+          width: 120px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <img src="comet.png" alt="Falling comet" class="comet" />
+
+    <div id="page">
+      <h1>The Astrologer</h1>
+
+      <div id="text-controls">
+        <button class="text-btn" data-size="small">A-</button>
+        <button class="text-btn" data-size="medium">A</button>
+        <button class="text-btn" data-size="large">A+</button>
+      </div>
+      <p class="dropcap">
+        A man who lived a long time ago believed that he could read the future
+        in the stars. He called himself an Astrologer, and spent his time at
+        night gazing at the sky. One evening he was walking along the open road
+        outside the village. His eyes were fixed on the stars. He thought he saw
+        there that the end of the world was at hand, when all at once, down he
+        went into a hole full of mud and water. There he stood up to his ears,
+        in the muddy water, and madly clawing at the slippery sides of the hole
+        in his effort to climb out. His cries for help soon brought the
+        villagers running. As they pulled him out of the mud, one of them said:
+        "You pretend to read the future in the stars, and yet you fail to see
+        what is at your feet! This may teach you to pay more attention to what
+        is right in front of you, and let the future take care of itself." "What
+        use is it," said another, "to read the stars, when you can't see what's
+        right here on the earth?"
+      </p>
+    </div>
+    <div id="print-area">
+      <button id="print-btn">Print This Page</button>
+    </div>
+    <script src="jquery-3.7.1.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
